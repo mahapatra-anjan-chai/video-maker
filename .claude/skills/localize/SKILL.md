@@ -44,6 +44,16 @@ a hard link is fine for big files).
    original start, with pauses capped at 0.18 s (`--pause`). A line may run on into the gap before the next one, and
    is sped up at most 1.25x (`--max-tempo`). Its level matches the original line's. The report says which lines were
    sped up or moved. A line that still pushes the next one by more than ~0.3 s needs fewer words, not more speed.
+   **More expressive voices** (a reviewer asks for natural, warm, less robotic delivery): set `"model": "eleven_v4"`
+   (ElevenLabs' newest, best in Japanese; no style or speed setting), `"settings": {"stability": 0.35,
+   "similarity_boost": 0.75}` and a short audio tag per character, `"direction": {"narrator": "[warm]", ...}` (a
+   line's own `"direction"` overrides it). Tags are sent, not spoken, and counted in the cost. Try 2-3 lines first,
+   and compare each take's length with the old one: a tag read aloud shows up as extra time. Then add
+   `--relaxed 0.35` so lines keep their natural pauses where the slot allows. The levels change with the model:
+   re-match each speaker's loudness to the approved version and set `gain` to match.
+   **A pause the original did not have** (e.g. a beat after a question): give the next line `"gap_before": 1.0`, and
+   move the lines around it with `"start"` (seconds) so they fit, keeping each character's line inside their own
+   shot. Move those lines' `subs` times to match the voice, keeping the old subtitles covered end to end.
 7. **Soundtrack:** `python3 $L/remix.py --original $W/work/stems/<name>.wav --stems $S --script $W/script-ja.json --vo $W/audio/vo-ja.wav --words $W/work/vtx/transcript.json --out $W/audio/mix-ja.wav`.
    The music is kept whole. With `--words`, the voice stem is muted only from the first to the last word of each
    original phrase that is being dubbed, so song phrases survive even where a new line runs over them; it prints
@@ -86,3 +96,6 @@ a hard link is fine for big files).
 - FFmpeg's own mono-to-stereo upmix is 3 dB down, and normalising the whole voice track for one hot line drops
   every line. `remix.py` copies mono to both sides at full level, and `dub.py` writes float with no normalising.
 - FFmpeg 7+ dropped `-filter_complex_script`. `subband.py` uses `-/filter_complex <file>`.
+- A wrong reading (柄 as びょう, 首輪 as しゅろん) is fixed in `vo` only, in hiragana (ドットがら, くびわ); the subtitle
+  keeps the kanji. Japanese reviewers catch these, and nothing here can: there is no Japanese speech recognition on
+  this Mac.
