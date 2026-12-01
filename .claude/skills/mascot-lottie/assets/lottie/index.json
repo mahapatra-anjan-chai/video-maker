@@ -1,0 +1,263 @@
+[
+ {
+  "file": "01-idle.json",
+  "title": "Idle",
+  "kind": "loop",
+  "group": "loop",
+  "frames": 216,
+  "seconds": 3.6,
+  "trigger": "Resting. The default whenever nothing else is happening."
+ },
+ {
+  "file": "02-listening.json",
+  "title": "Listening",
+  "kind": "loop",
+  "group": "loop",
+  "frames": 216,
+  "seconds": 3.6,
+  "trigger": "While the user is typing in the ask bar (eyes down on the words, a bop now and then)."
+ },
+ {
+  "file": "03-asking.json",
+  "title": "Asking",
+  "kind": "loop",
+  "group": "loop",
+  "frames": 216,
+  "seconds": 3.6,
+  "trigger": "Glance has asked a question and waits for the user to pick or type (head tilted, eyes up at the options)."
+ },
+ {
+  "file": "04-thinking.json",
+  "title": "Thinking",
+  "kind": "loop",
+  "group": "thinking",
+  "frames": 168,
+  "seconds": 2.8,
+  "trigger": "On the thinking card while Glance works (eyes scan, a bob, the thought cloud)."
+ },
+ {
+  "file": "05-happy.json",
+  "title": "Happy",
+  "kind": "loop",
+  "group": "loop",
+  "frames": 216,
+  "seconds": 3.6,
+  "trigger": "Pleased: after the user picks an option, saves something, or Glance has found results."
+ },
+ {
+  "file": "06-surprised.json",
+  "title": "Surprised",
+  "kind": "loop",
+  "group": "loop",
+  "frames": 216,
+  "seconds": 3.6,
+  "trigger": "Startled: something unexpected (a tap, a drag, a result landing)."
+ },
+ {
+  "file": "07-sorry.json",
+  "title": "Sorry",
+  "kind": "loop",
+  "group": "loop",
+  "frames": 216,
+  "seconds": 3.6,
+  "trigger": "Glance can't help with that (off-script, an error, nothing found): looks down, a bead of sweat."
+ },
+ {
+  "file": "08-sleeping.json",
+  "title": "Sleeping",
+  "kind": "loop",
+  "group": "loop",
+  "frames": 288,
+  "seconds": 4.8,
+  "trigger": "Dozed off after a while with nothing to do (e.g. idle on the thinking card). Any tap wakes it."
+ },
+ {
+  "file": "09-composing.json",
+  "title": "Composing",
+  "kind": "loop",
+  "group": "loop",
+  "frames": 132,
+  "seconds": 2.2,
+  "trigger": "Glance is about to reply (the typing indicator over its shoulder)."
+ },
+ {
+  "file": "10-talking.json",
+  "title": "Talking",
+  "kind": "loop",
+  "group": "loop",
+  "frames": 144,
+  "seconds": 2.4,
+  "trigger": "While Glance's reply is streaming in (it chatters along)."
+ },
+ {
+  "file": "11-enter-portal.json",
+  "title": "Enter (portal)",
+  "kind": "once",
+  "group": "once",
+  "frames": 156,
+  "seconds": 2.6,
+  "trigger": "Its first appearance in the chat: rises out of a glowing portal with a somersault, lands, giggles."
+ },
+ {
+  "file": "12-pop.json",
+  "title": "Pop",
+  "kind": "once",
+  "group": "once",
+  "frames": 54,
+  "seconds": 0.9,
+  "trigger": "A plain appearance for when there is no room for the portal (scales up with a blink)."
+ },
+ {
+  "file": "13-nod.json",
+  "title": "Nod",
+  "kind": "once",
+  "group": "once",
+  "frames": 42,
+  "seconds": 0.7,
+  "trigger": "Confirms a pick (the user chose an option): it smiles and nods."
+ },
+ {
+  "file": "14-shake.json",
+  "title": "Shake",
+  "kind": "once",
+  "group": "once",
+  "frames": 36,
+  "seconds": 0.6,
+  "trigger": "A no: a firm shake of the head."
+ },
+ {
+  "file": "15-hop.json",
+  "title": "Hop",
+  "kind": "once",
+  "group": "once",
+  "frames": 47,
+  "seconds": 0.78,
+  "trigger": "A little jump: landing somewhere new, catching a saved heart, a step done."
+ },
+ {
+  "file": "16-giggle.json",
+  "title": "Giggle",
+  "kind": "once",
+  "group": "once",
+  "frames": 54,
+  "seconds": 0.9,
+  "trigger": "Poked or tapped, or pleased with itself."
+ },
+ {
+  "file": "17-wiggle.json",
+  "title": "Wiggle",
+  "kind": "once",
+  "group": "once",
+  "frames": 48,
+  "seconds": 0.8,
+  "trigger": "A fidget while it waits for the user (every few seconds, at most)."
+ },
+ {
+  "file": "18-thinking-done.json",
+  "title": "Thinking done",
+  "kind": "once",
+  "group": "thinking",
+  "frames": 96,
+  "seconds": 1.6,
+  "trigger": "Plays once when the thinking card finishes (the cloud bursts, it is startled, then giggles); then Happy or Idle."
+ },
+ {
+  "file": "19-dizzy.json",
+  "title": "Dizzy",
+  "kind": "once",
+  "group": "once",
+  "frames": 90,
+  "seconds": 1.5,
+  "trigger": "Poked three times running: a spin and a wobble, stars. Follow with Giggle."
+ },
+ {
+  "file": "20-confetti.json",
+  "title": "Confetti",
+  "kind": "once",
+  "group": "once",
+  "frames": 78,
+  "seconds": 1.3,
+  "trigger": "A celebration: results found, a save, something done. A happy hop with a little confetti (use sparingly)."
+ },
+ {
+  "file": "21-peek.json",
+  "title": "Peek",
+  "kind": "loop",
+  "group": "loop",
+  "frames": 216,
+  "seconds": 3.6,
+  "trigger": "Waiting beside the options, leaning in round the left edge of the screen (the app parks the box mostly off-screen)."
+ },
+ {
+  "file": "22-thinking-start.json",
+  "title": "Thinking start",
+  "kind": "once",
+  "group": "thinking",
+  "frames": 72,
+  "seconds": 1.2,
+  "trigger": "The card appears: it pops in beside \"Thinking\u2026\", looks up as the thought cloud puffs up, and settles into Thinking."
+ },
+ {
+  "file": "23-thinking-nod.json",
+  "title": "Thinking nod",
+  "kind": "once",
+  "group": "thinking",
+  "frames": 48,
+  "seconds": 0.8,
+  "trigger": "A thought lands and it agrees (the cloud pulses, it nods). Back to Thinking after."
+ },
+ {
+  "file": "24-thinking-shake.json",
+  "title": "Thinking shake",
+  "kind": "once",
+  "group": "thinking",
+  "frames": 42,
+  "seconds": 0.7,
+  "trigger": "A thought lands and it rules something out (the cloud pulses, it shakes its head)."
+ },
+ {
+  "file": "25-thinking-tilt.json",
+  "title": "Thinking tilt",
+  "kind": "once",
+  "group": "thinking",
+  "frames": 72,
+  "seconds": 1.2,
+  "trigger": "A thought lands and it is puzzled (the cloud pulses, a tilt of the head for 0.8 s)."
+ },
+ {
+  "file": "26-thinking-idea.json",
+  "title": "Thinking idea",
+  "kind": "once",
+  "group": "thinking",
+  "frames": 54,
+  "seconds": 0.9,
+  "trigger": "A thought lands and it has an idea (the cloud pulses, wide eyes, a hop)."
+ },
+ {
+  "file": "27-thinking-perch.json",
+  "title": "Thinking perch",
+  "kind": "once",
+  "group": "thinking",
+  "frames": 236,
+  "seconds": 3.93,
+  "trigger": "After Thinking done: it hops up on to the folded card's edge, squashes as it lands, sparkles for 1.5 s, then looks about and rests. The app moves the box up to the edge during the hop."
+ },
+ {
+  "file": "28-thinking-open.json",
+  "title": "Thinking open",
+  "kind": "once",
+  "group": "thinking",
+  "frames": 48,
+  "seconds": 0.8,
+  "trigger": "The folded card is tapped open on its steps: it looks down at them and nods. Hold the last frame while the card is open."
+ },
+ {
+  "file": "29-thinking-close.json",
+  "title": "Thinking close",
+  "kind": "once",
+  "group": "thinking",
+  "frames": 50,
+  "seconds": 0.83,
+  "trigger": "The open card is folded again: it looks up from the steps and hops. Then Idle (or Sleeping after 4 s)."
+ }
+]
