@@ -10,6 +10,7 @@ The MIT licence in `LICENSE` covers Video maker's own work:
 - `.claude/skills/launch-demo/` (template, scripts, tests, skill and examples), except `vendor/devices.css` (below)
 - `.claude/skills/storyboard/` (script, tests, skill)
 - `.claude/skills/mascot-story/` (script, tests, skill)
+- `.claude/skills/mascot-lottie/` (runtime, script, tests, skill), except the Lottie set in `assets/` (below)
 - `.claude/skills/share-skill/` (scripts, tests, skill), except `gh`, which `get-gh.sh` downloads (GitHub's MIT licence)
 - `.claude/skills/setup/` and `docs/demo/photos/CREDITS.md`
 - `docs/` (the visuals, the demo and the scripts that make them)
@@ -32,5 +33,7 @@ The MIT licence in `LICENSE` covers Video maker's own work:
 | Poppins | `.claude/skills/fast-cut/assets/fonts/`, `.claude/skills/youtube-edit/styles/brand/fonts/` | SIL Open Font License (`OFL.txt` next to the fonts) |
 | Sound effects | `videos/_shared/sfx/` (fetched by `setup.sh`, not committed) | Pixabay Content License |
 | GSAP | fetched by `setup.sh`, not committed | GSAP's standard licence |
+| The Glance mascot Lottie set | `.claude/skills/mascot-lottie/assets/lottie/`, `assets/SET-NOTES.md` | Belongs to Glance (InMobi); included by the repo's owner, not covered by this repo's licence |
+| lottie-web 5.12.2 | `.claude/skills/mascot-lottie/assets/vendor/` (fetched on first use or by `setup.sh`, not committed) | MIT (Airbnb / Bodymovin) |
 
 Music from Epidemic Sound and voices from ElevenLabs are used under your own accounts and plans; none ship with this repo.

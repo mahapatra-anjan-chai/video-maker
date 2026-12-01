@@ -121,6 +121,8 @@ if [ "$MODE" = install ] && [ "$TOOLS_ONLY" = 0 ] && has_node; then
   SK=.claude/skills/youtube-edit; mkdir -p "$SK/assets/vendor"
   [ -f "$SK/assets/vendor/gsap.min.js" ] || curl -sfL https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js -o "$SK/assets/vendor/gsap.min.js"
   [ -f "$SK/assets/vendor/gsap.min.js" ] && ok "GSAP (animation library)" || miss "GSAP" "not downloaded; renders load it online instead"
+  python3 .claude/skills/mascot-lottie/scripts/mascot_lottie.py vendor >/dev/null 2>&1 \
+    && ok "lottie-web (the mascot's Lottie player)" || miss "lottie-web" "not downloaded; the mascot-lottie skill fetches it on first use"
   JP=.claude/skills/localize/fonts/NotoSansJP.ttf
   [ -f "$JP" ] || curl -sfL "https://github.com/google/fonts/raw/main/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf" -o "$JP"
   [ -f "$JP" ] && ok "Japanese subtitle font" || miss "Japanese subtitle font" "not downloaded; only needed for Japanese versions"
