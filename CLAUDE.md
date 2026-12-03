@@ -48,6 +48,8 @@ local server, `hyperframes preview` / Studio, a Terminal window or a settings fi
   frames a second at most, so it cannot see easing: motion timing comes from `reference-style`'s `motion.py`.
 - **A mascot moment** (a character scrolling an endless feed on a phone, slicing through it and landing in the next
   scene with a shopping bag): the `mascot-story` skill. One `story.json`, one command, an MP4 and a GIF in about a minute.
+- **A talking-head take to a vertical reel** (crop to 9:16, word-synced captions, a hook card, nothing more): the
+  `reelforge` skill. One command, under a minute; the transcript is kept, so a new hook re-renders in seconds.
 - **Sharing a skill with the repo** ("share my skill", "send this to Video maker"): the `share-skill` skill. It checks
   the skill, shows what would be published, and opens a pull request only after a yes. Never push to the repo for them.
 - **Quick mode for short ads:** no separate question round when the brief has the copy and assets; state defaults
