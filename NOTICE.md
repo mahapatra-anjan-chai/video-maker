@@ -33,6 +33,8 @@ The MIT licence in `LICENSE` covers Video maker's own work:
 | Poppins | `.claude/skills/fast-cut/assets/fonts/`, `.claude/skills/youtube-edit/styles/brand/fonts/` | SIL Open Font License (`OFL.txt` next to the fonts) |
 | Sound effects | `videos/_shared/sfx/` (fetched by `setup.sh`, not committed) | Pixabay Content License |
 | GSAP | fetched by `setup.sh`, not committed | GSAP's standard licence |
+| tegaki 1.1.0 (the handwriting engine) | `.claude/skills/text-animations/vendor/tegaki/tegaki.js` | MIT, Gokhan Kurt (`vendor/tegaki/LICENSE`) |
+| Caveat (as tegaki's stroke font) | `.claude/skills/text-animations/vendor/tegaki/caveat.js` | SIL Open Font License (`vendor/tegaki/OFL.txt`) |
 | reelforge (`auto_reel.py`) | `.claude/skills/reelforge/scripts/auto_reel.py`, adapted (the changes in `CREDITS.md` next to it) | MIT, SkynetLabs (Waseem Nasir) (`.claude/skills/reelforge/LICENSE`) |
 
 Music from Epidemic Sound and voices from ElevenLabs are used under your own accounts and plans; none ship with this repo.

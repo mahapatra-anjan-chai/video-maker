@@ -18,6 +18,17 @@ LIB = os.path.join(HERE, "text-fx.js")
 GSAP = os.path.join(SKILLS, "youtube-edit", "assets", "vendor", "gsap.min.js")
 FONTS = os.path.join(SKILLS, "youtube-edit", "styles", "brand", "fonts")
 GSAP_CDN = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+TEGAKI = os.path.join(HERE, "vendor", "tegaki")             # handwriting: tegaki's engine and its Caveat stroke font
+TEGAKI_JS = ("tegaki.js", "caveat.js")
+# In a chat widget (no local files) handwriting loads tegaki from jsdelivr, which the widget allows, and replays once it
+# is there; until then, or offline, its tile shows Write on.
+TEGAKI_CDN = """<script type="module">
+Promise.all([import("https://cdn.jsdelivr.net/npm/tegaki@1.1.0/dist/core/index.mjs"),
+             import("https://cdn.jsdelivr.net/npm/tegaki@1.1.0/dist/fonts/caveat/bundle.mjs")]).then(function (m) {
+  window.Tegaki = m[0]; (window.TegakiFonts = window.TegakiFonts || {}).caveat = m[1].default;
+  return m[0].TegakiEngine.preload(m[1].default);
+}).then(function () { window.dispatchEvent(new Event("tegaki-ready")); }, function () {});
+</script>"""
 WORDS = {5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
 
 
@@ -102,6 +113,13 @@ __LOAD__
     });
   }
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { requestAnimationFrame(start); });
+  window.addEventListener("tegaki-ready", function () {
+    items.forEach(function (it) {
+      if (it.a.id !== "handwriting" || !it.tl) return;
+      it.tl.kill();
+      it.tl = TextFX.build(it.card.querySelector(".tfx-st"), it.a.id, { font: "Poppins, system-ui, sans-serif" }).tl.repeat(-1).repeatDelay(0.7).play();
+    });
+  });
   sel.addEventListener("change", function () {
     items.forEach(function (it) {
       var show = !sel.value || it.a.category === sel.value;
@@ -149,11 +167,12 @@ def cmd_picker(a):
     lib = lib_source()
     gal = PICKER.replace("__BACKGROUNDS__", "").replace("__LOAD__", '<script src="../youtube-edit/assets/vendor/gsap.min.js"></script>\n'
                          '<script>window.gsap||document.write(\'<script src="%s"><\\/script>\')</script>\n'
-                         '<script src="text-fx.js"></script>' % GSAP_CDN)
+                         '<script src="text-fx.js"></script>\n' % GSAP_CDN +
+                         "".join('<script src="vendor/tegaki/%s"></script>\n' % f for f in TEGAKI_JS))
     open(os.path.join(HERE, "gallery.html"), "w").write(counted(PAGE % (fontfaces("../youtube-edit/styles/brand/fonts/"), gal)))
     widget = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap">\n' +
               PICKER.replace("__BACKGROUNDS__", BACKGROUNDS.replace("__HALFTONE__", HALFTONE).replace("__BGLOOK__", json.dumps(look_colours("brand"))))
-              .replace("__LOAD__", '<script src="%s"></script>\n<script>%s</script>' % (GSAP_CDN, lib)))
+              .replace("__LOAD__", '<script src="%s"></script>\n<script>%s</script>\n%s' % (GSAP_CDN, lib, TEGAKI_CDN)))
     widget = counted(widget)
     open(os.path.join(HERE, "picker.widget.html"), "w").write(widget)
     print(os.path.join(HERE, "gallery.html"))
@@ -334,6 +353,9 @@ __HALFTONE__<script>
     }
   });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { stages.forEach(play); requestAnimationFrame(tick); });
+  window.addEventListener("tegaki-ready", function () {
+    stages.forEach(function (st) { if (st.kind === "scene" && st.scene.anim === "handwriting" && st.tl) play(st); });
+  });
   document.getElementById("pl-use").addEventListener("click", function () {
     var parts = ["background=" + bg];
     PLAN.scenes.forEach(function (sc, i) { if (sc.kind !== "custom") parts.push(sc.id + "=" + sc.anim); if (i < PLAN.scenes.length - 1) parts.push(sc.id + ">" + PLAN.scenes[i + 1].id + "=" + (sc.tr || "cut")); });
@@ -375,7 +397,7 @@ def cmd_planner(a):
     keep = {"background": plan.get("background", "halftone-light"), "name": plan.get("name", ""),
             "scenes": [{k: sc[k] for k in ("id", "label", "kind", "name", "text", "parts", "anim", "tr") if k in sc} for sc in plan["scenes"]]}
     widget = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap">\n' +
-              PLANNER.replace("__LOAD__", '<script src="%s"></script>\n<script>%s</script>' % (GSAP_CDN, lib_source()))
+              PLANNER.replace("__LOAD__", '<script src="%s"></script>\n<script>%s</script>\n%s' % (GSAP_CDN, lib_source(), TEGAKI_CDN))
               .replace("__PLAN__", json.dumps(keep, ensure_ascii=False)).replace("__LOOK__", json.dumps(look_colours(look))).replace("__PALS__", json.dumps(palettes(look))).replace("__HALFTONE__", HALFTONE))
     out = a.out or os.path.join(os.path.dirname(os.path.abspath(a.scenes)), "review", "planner.widget.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -430,6 +452,7 @@ def project(dirpath, body, comp_id, W, H, dur, fps=30, bg="transparent", script=
         sys.exit("GSAP is missing (%s): run ./setup.sh" % GSAP)
     shutil.copy(GSAP, os.path.join(dirpath, "vendor", "gsap.min.js"))
     shutil.copy(LIB, os.path.join(dirpath, "text-fx.js"))
+    copy_tegaki(dirpath)
     page = """<!doctype html>
 <html><head><meta charset="utf-8"><style>
 %s html,body{margin:0;background:%s}
@@ -439,7 +462,7 @@ def project(dirpath, body, comp_id, W, H, dur, fps=30, bg="transparent", script=
 %s
 <script src="vendor/gsap.min.js"></script>
 <script src="text-fx.js"></script>
-<script>
+%s<script>
 (function () {
   var master = gsap.timeline({ paused: true });
 %s
@@ -449,8 +472,19 @@ def project(dirpath, body, comp_id, W, H, dur, fps=30, bg="transparent", script=
 })();
 </script>
 </div></body></html>
-""" % (fontfaces(), bg, W, H, bg, comp_id, dur, fps, W, H, body, script, dur, comp_id)
+""" % (fontfaces(), bg, W, H, bg, comp_id, dur, fps, W, H, body, tegaki_tags(), script, dur, comp_id)
     open(os.path.join(dirpath, "index.html"), "w").write(page)
+
+
+def copy_tegaki(dirpath):
+    """Handwriting's engine and font into a project's vendor/tegaki/ (any page that loads text-fx.js can use them)."""
+    os.makedirs(os.path.join(dirpath, "vendor", "tegaki"), exist_ok=True)
+    for f in TEGAKI_JS:
+        shutil.copy(os.path.join(TEGAKI, f), os.path.join(dirpath, "vendor", "tegaki", f))
+
+
+def tegaki_tags(prefix="vendor/tegaki/"):
+    return "".join('<script src="%s%s"></script>\n' % (prefix, f) for f in TEGAKI_JS)
 
 
 def render(dirpath, out, fmt="mp4", quiet=True):

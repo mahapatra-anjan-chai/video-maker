@@ -1,4 +1,4 @@
-"""text-fx.js lists the 58 animations once each, in seven groups; the picker carries all of them; the scene planner shows a
+"""text-fx.js lists the 59 animations once each, in seven groups; the picker carries all of them; the scene planner shows a
 video's scenes and its sent line writes back into scenes.json."""
 import json, os, shutil, subprocess, sys, unittest
 
@@ -13,12 +13,12 @@ class TextFX(unittest.TestCase):
                             "ids:TextFX.ids}))" % json.dumps(LIB)], capture_output=True, text=True, check=True)
         return json.loads(r.stdout)
 
-    def test_58_unique_in_seven_groups(self):
+    def test_59_unique_in_seven_groups(self):
         c = self.catalogue()
-        self.assertEqual(len(c["list"]), 58)
-        self.assertEqual(len(set(c["ids"])), 58)
+        self.assertEqual(len(c["list"]), 59)
+        self.assertEqual(len(set(c["ids"])), 59)
         counts = {g: sum(1 for a in c["list"] if a["category"] == g) for g in c["cats"]}
-        self.assertEqual(counts, {"Entrances": 13, "Emphasis": 12, "Swaps and loops": 7, "Transformations": 6, "Video and UI": 7,
+        self.assertEqual(counts, {"Entrances": 14, "Emphasis": 12, "Swaps and loops": 7, "Transformations": 6, "Video and UI": 7,
                                   "Cards and cursors": 4, "Transitions": 9})
 
     def test_transitions_are_exported(self):
@@ -66,6 +66,45 @@ class TextFX(unittest.TestCase):
         self.assertNotIn("__", widget.replace("__timelines", "").replace("__proto__", ""))   # every placeholder filled
         self.assertIn("text-fx.js", open(os.path.join(SKILL, "gallery.html")).read())
         self.assertNotIn("tfx-bg", open(os.path.join(SKILL, "gallery.html")).read())
+        self.assertIn("cdn.jsdelivr.net/npm/tegaki@", widget)             # handwriting loads tegaki in the chat widget
+        self.assertIn("tegaki-ready", widget)
+        self.assertIn("vendor/tegaki/caveat.js", open(os.path.join(SKILL, "gallery.html")).read())
+
+
+class Handwriting(unittest.TestCase):
+    """Handwriting (59) draws with tegaki: its engine and Caveat stroke font ship in vendor/tegaki and go into every page."""
+    def test_the_vendor_files_are_there(self):
+        d = os.path.join(SKILL, "vendor", "tegaki")
+        eng = open(os.path.join(d, "tegaki.js")).read()
+        self.assertIn("var Tegaki=", eng)
+        self.assertIn("MIT", eng[:300])
+        font = open(os.path.join(d, "caveat.js")).read()
+        self.assertIn("TegakiFonts", font)
+        self.assertIn('"fontUrl":"data:font/ttf;base64,', font)                # works from a file, a server or a widget
+        for f in ("LICENSE", "OFL.txt"):
+            self.assertTrue(os.path.exists(os.path.join(d, f)), f)
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_the_font_has_the_sample_letters(self):
+        r = subprocess.run(["node", "-e", "global.window=global;require(%s);var g=TegakiFonts.caveat.glyphData;"
+                            "console.log('Thankyou'.split('').every(function(c){return g[c]&&g[c].s&&g[c].s.length}) ? 'ok' : 'missing')"
+                            % json.dumps(os.path.join(SKILL, "vendor", "tegaki", "caveat.js"))], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stdout.strip(), "ok")
+
+    def test_a_page_loads_tegaki_after_text_fx(self):
+        import tempfile
+        sys.path.insert(0, os.path.join(SKILL, "scripts"))
+        import tfx
+        if not os.path.exists(tfx.GSAP):                  # CI has no GSAP (setup.sh --tools): the page still builds
+            tfx.GSAP = os.path.join(tempfile.mkdtemp(), "gsap.min.js"); open(tfx.GSAP, "w").close()
+        d = tempfile.mkdtemp()
+        tfx.project(d, "<div id='t'></div>", "hw", 640, 360, 3, script="")
+        page = open(os.path.join(d, "index.html")).read()
+        a, b, c = (page.index('src="%s"' % f) for f in ("text-fx.js", "vendor/tegaki/tegaki.js", "vendor/tegaki/caveat.js"))
+        self.assertLess(a, b); self.assertLess(b, c)
+        for f in ("tegaki.js", "caveat.js"):
+            self.assertTrue(os.path.exists(os.path.join(d, "vendor", "tegaki", f)), f)
 
 
 

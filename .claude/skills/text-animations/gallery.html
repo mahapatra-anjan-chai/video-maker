@@ -19,11 +19,11 @@ button{cursor:pointer}
 </style></head>
 <body><main>
 <h1>Text animations</h1>
-<p class="lead">58 animations for product videos: text, cards and cursors, transitions. Pick the ones you want, then press the button and paste the line into Claude Code.</p>
-<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Animation picker: 58 live previews in seven groups (text, cards and cursors, transitions); pick the ones for this video.</h2>
+<p class="lead">59 animations for product videos: text, cards and cursors, transitions. Pick the ones you want, then press the button and paste the line into Claude Code.</p>
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Animation picker: 59 live previews in seven groups (text, cards and cursors, transitions); pick the ones for this video.</h2>
 <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 1rem">
   <label for="tfx-cat" style="font-size:14px;color:var(--text-secondary)">Which kind of text animation?</label>
-  <select id="tfx-cat" style="min-width:220px"><option value="">All 58 animations</option></select>
+  <select id="tfx-cat" style="min-width:220px"><option value="">All 59 animations</option></select>
   <span id="tfx-count" style="font-size:13px;color:var(--text-secondary)">Tap a preview to pick it</span>
 </div>
 <div id="tfx-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px"></div>
@@ -34,6 +34,9 @@ button{cursor:pointer}
 <script src="../youtube-edit/assets/vendor/gsap.min.js"></script>
 <script>window.gsap||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"><\/script>')</script>
 <script src="text-fx.js"></script>
+<script src="vendor/tegaki/tegaki.js"></script>
+<script src="vendor/tegaki/caveat.js"></script>
+
 <script>
 (function () {
   var grid = document.getElementById("tfx-grid"), sel = document.getElementById("tfx-cat"), msg = document.getElementById("tfx-msg");
@@ -74,6 +77,13 @@ button{cursor:pointer}
     });
   }
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { requestAnimationFrame(start); });
+  window.addEventListener("tegaki-ready", function () {
+    items.forEach(function (it) {
+      if (it.a.id !== "handwriting" || !it.tl) return;
+      it.tl.kill();
+      it.tl = TextFX.build(it.card.querySelector(".tfx-st"), it.a.id, { font: "Poppins, system-ui, sans-serif" }).tl.repeat(-1).repeatDelay(0.7).play();
+    });
+  });
   sel.addEventListener("change", function () {
     items.forEach(function (it) {
       var show = !sel.value || it.a.category === sel.value;

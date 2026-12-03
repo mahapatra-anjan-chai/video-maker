@@ -221,7 +221,10 @@ def build(scenes_path, out):
         page = page.replace(a, b)
     open(os.path.join(out, "index.html"), "w").write(page)
     for src, dst in ((os.path.join(SKILLS, "youtube-edit", "assets", "vendor", "gsap.min.js"), "vendor/gsap.min.js"),
-                     (os.path.join(SKILLS, "text-animations", "text-fx.js"), "vendor/text-fx.js")):
+                     (os.path.join(SKILLS, "text-animations", "text-fx.js"), "vendor/text-fx.js"),
+                     (os.path.join(SKILLS, "text-animations", "vendor", "tegaki", "tegaki.js"), "vendor/tegaki/tegaki.js"),
+                     (os.path.join(SKILLS, "text-animations", "vendor", "tegaki", "caveat.js"), "vendor/tegaki/caveat.js")):
+        os.makedirs(os.path.dirname(os.path.join(out, dst)), exist_ok=True)
         if os.path.exists(src):                           # GSAP comes from setup.sh; without it the page still builds
             shutil.copy2(src, os.path.join(out, dst))
         else:

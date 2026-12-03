@@ -41,11 +41,13 @@ def build(config, words, out):
     page = page.replace("/*DURATION*/", str(c["duration"]))
     page = page.replace("/*CONFIG*/{}/*END*/", json.dumps(c, ensure_ascii=False))
     page = page.replace("/*WORDS*/[]/*END*/", json.dumps(json.load(open(words)) if words else []))
-    os.makedirs(os.path.join(out, "vendor"), exist_ok=True)
+    os.makedirs(os.path.join(out, "vendor", "tegaki"), exist_ok=True)
     os.makedirs(os.path.join(out, "fonts"), exist_ok=True)
     open(os.path.join(out, "index.html"), "w").write(page)
     copies = [(os.path.join(SKILLS, "youtube-edit", "assets", "vendor", "gsap.min.js"), "vendor/gsap.min.js"),
               (os.path.join(SKILLS, "text-animations", "text-fx.js"), "vendor/text-fx.js"),
+              (os.path.join(SKILLS, "text-animations", "vendor", "tegaki", "tegaki.js"), "vendor/tegaki/tegaki.js"),
+              (os.path.join(SKILLS, "text-animations", "vendor", "tegaki", "caveat.js"), "vendor/tegaki/caveat.js"),
               (os.path.join(SKILL, "vendor", "devices.css"), "vendor/devices.css"),
               (os.path.join(SKILL, "vendor", "devices-LICENSE.txt"), "vendor/devices-LICENSE.txt")]
     fonts = os.path.join(SKILLS, "youtube-edit", "styles", "brand", "fonts")

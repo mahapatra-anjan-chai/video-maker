@@ -76,7 +76,8 @@
     ["push-cut", "Push", "Transitions", "Before|After", "The next scene pushes the last one up and out"],
     ["zoom-cut", "Zoom", "Transitions", "Before|After", "The scene rushes past the camera; the next settles in"],
     ["glitch-cut", "Glitch", "Transitions", "Before|After", "A stepped jitter with a colour shift: tech, AI, energy"],
-    ["slice-cut", "Slice", "Transitions", "Before|After", "A character dashes through on a diagonal and the scene splits along the cut"]
+    ["slice-cut", "Slice", "Transitions", "Before|After", "A character dashes through on a diagonal and the scene splits along the cut"],
+    ["handwriting", "Handwriting", "Entrances", "Thank you", "Sign-offs, thank-yous, a personal note written stroke by stroke"]
   ];
   var CATS = ["Entrances", "Emphasis", "Swaps and loops", "Transformations", "Video and UI", "Cards and cursors", "Transitions"];
 
@@ -171,6 +172,20 @@
     var t = b.querySelector("text");
     tl.to(t, { attr: { "stroke-dashoffset": 0 }, duration: 1.6, ease: "power1.inOut" });
     tl.to(t, { attr: { "fill-opacity": 1, "stroke-opacity": 0 }, duration: 0.4 }, "-=0.2");
+  };
+  // Real handwriting: tegaki (vendor/tegaki, MIT) draws each letter stroke by stroke in Caveat. Its engine runs in
+  // controlled time, so the tween's progress is the only clock and any frame renders on its own. Without tegaki on
+  // the page it falls back to Write on.
+  B["handwriting"] = function (b, o, tl) {
+    var T = root.Tegaki, F = root.TegakiFonts && root.TegakiFonts.caveat;
+    if (!T || !T.TegakiEngine || !F) return B["write-on"](b, o, tl);
+    var text = String(o.text).replace(/\|/g, " ");
+    var w = E("div", "font-size:" + Math.round(o.fs * 1.35) + "px;color:" + o.ink + ";line-height:1.15;max-width:" + Math.round(o.W * 0.92) + "px");
+    b.appendChild(w);
+    var eng = new T.TegakiEngine(w, { text: text, font: F, time: { mode: "controlled", value: 0, unit: "progress" } });
+    var p = { v: 0 }, dur = Math.max(0.9, Math.min(3.2, eng.duration || text.length * 0.12));
+    function draw() { eng.update({ time: { mode: "controlled", value: p.v, unit: "progress" } }); }
+    tl.to(p, { v: 1, duration: dur, ease: "none", onUpdate: draw, onReverseComplete: draw, onComplete: draw });
   };
   B["scatter-in"] = function (b, o, tl) {
     var line = E("div"); b.appendChild(line);

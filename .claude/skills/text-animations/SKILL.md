@@ -1,6 +1,6 @@
 ---
 name: text-animations
-description: 58 animations for product videos: 45 for text (fade up, typewriter, mask reveal, text scramble, highlight, hand-drawn circle, shimmer, word carousel, accent words, roll list, typed prompt, marquee, 3D extrude, zoom through, karaoke captions, chat bubbles, counter and more), cards and cursors (card cloud, notification stack, chips into a card, a labelled cursor tour), nine transitions between scenes (pixel dissolve, blur swap, wipe, iris, whip pan, push, zoom, glitch, and a slice where a character or mascot dashes through and cuts the scene in two) and an animated halftone background in any look's colours, with a live picker shown before a video starts so the creator chooses the motion by sight, and a scene planner that plays each scene's own line with its animation, the transition into the next scene and the background, in the video's colours, so the creator picks per scene in the chat. Use whenever a video gets headlines, titles, captions, callouts, on-screen copy, product UI moments or scene changes; when the creator asks for "text animation", "animated text", "kinetic type", "make the headline pop", "which animations"; "which transition", "plan the scenes"; and at the start of every video (the picker or planner step). Works in fast-cut cut lists ("anim") and in HyperFrames compositions (text-fx.js).
+description: 59 animations for product videos: 46 for text (fade up, typewriter, mask reveal, text scramble, handwriting written stroke by stroke, highlight, hand-drawn circle, shimmer, word carousel, accent words, roll list, typed prompt, marquee, 3D extrude, zoom through, karaoke captions, chat bubbles, counter and more), cards and cursors (card cloud, notification stack, chips into a card, a labelled cursor tour), nine transitions between scenes (pixel dissolve, blur swap, wipe, iris, whip pan, push, zoom, glitch, and a slice where a character or mascot dashes through and cuts the scene in two) and an animated halftone background in any look's colours, with a live picker shown before a video starts so the creator chooses the motion by sight, and a scene planner that plays each scene's own line with its animation, the transition into the next scene and the background, in the video's colours, so the creator picks per scene in the chat. Use whenever a video gets headlines, titles, captions, callouts, on-screen copy, product UI moments or scene changes; when the creator asks for "text animation", "animated text", "kinetic type", "make the headline pop", "which animations"; "which transition", "plan the scenes"; and at the start of every video (the picker or planner step). Works in fast-cut cut lists ("anim") and in HyperFrames compositions (text-fx.js).
 ---
 
 # Text animations
@@ -16,7 +16,7 @@ Right after the Personal / Work and look questions, before any cut list or story
 
 1. **If the `show_widget` tool is available** (Claude desktop and web): call `read_me` (module `interactive`) once,
    then `show_widget` with the contents of `$TA/picker.widget.html` as `widget_code` (title `text_animation_picker`).
-   It shows a dropdown of the seven groups ("Which kind of text animation?") over live, looping previews of all 58, and
+   It shows a dropdown of the seven groups ("Which kind of text animation?") over live, looping previews of all 59, and
    below them the backgrounds (halftone light, halftone dark, plain, drawn live); the creator taps the ones they want
    and presses "Use the picked animations", which sends you a line like
    `Text animations for this video: 01 Fade up (fade-up), 13 Highlight (highlight); background: halftone-light`.
@@ -55,7 +55,7 @@ screens appear in the storyboard.
 Taste rules: two or three animation types per video, one entrance for every headline, emphasis only on the phrase that
 carries the value. Entrances take 0.5 to 1 s; leave the text still for at least 1.5 s after it lands.
 
-## The 58
+## The 59
 
 | # | id | Name | Group | Best for | Text |
 |---|---|---|---|---|---|
@@ -117,6 +117,9 @@ carries the value. Entrances take 0.5 to 1 s; leave the text still for at least 
 | 56 | `zoom-cut` | Zoom | Transitions | The scene rushes past the camera; the next settles in | `before|after` |
 | 57 | `glitch-cut` | Glitch | Transitions | A stepped jitter with a colour shift: tech, AI, energy | `before|after` |
 | 58 | `slice-cut` | Slice | Transitions | A character dashes through on a diagonal and the scene splits along the cut | `before|after` |
+| 59 | `handwriting` | Handwriting | Entrances | Sign-offs, thank-yous, a personal note written stroke by stroke (tegaki, in Caveat) | one line |
+
+59 is real handwriting: tegaki draws each letter of the line stroke by stroke in Caveat, as a pen would, in about 0.12 s a letter (0.9 to 3.2 s a line), then holds. Latin text only here; for other scripts (Devanagari, Japanese) a video can load another tegaki font itself. Without tegaki on the page it plays Write on.
 
 43-51 and the background below follow the motion measured frame by frame in a reference launch video (the style,
 never its copy, colours or assets): words land in about 0.1 s and blur in from soft to sharp; lists roll in 0.3 s
@@ -230,12 +233,13 @@ a segment's footage. Keep text on it dark on the pale blobs or on a card.
 
 | File | What it is |
 |---|---|
-| `text-fx.js` | The 58 animations, `TextFX.transition` (ten kinds) and its building blocks `TextFX.pixel` / `TextFX.blurSwap` / `TextFX.slice` |
+| `text-fx.js` | The 59 animations, `TextFX.transition` (ten kinds) and its building blocks `TextFX.pixel` / `TextFX.blurSwap` / `TextFX.slice` |
 | `scripts/halftone.py` | The animated halftone background, in any look's colours |
 | `scripts/tfx.py` | `picker` (writes the picker files), `planner` / `apply` (the scene planner and its sent line), `gallery` (renders the preview), `clip` (one transparent MOV) |
 | `picker.widget.html` | The in-chat picker, with the backgrounds (generated) |
 | `gallery.html` | The page `tfx.py gallery` renders the preview video from (never shown to the creator) |
-| `preview/` | `preview.png` and `text-animations.mp4`: all 58, numbered, in motion |
+| `vendor/tegaki/` | Handwriting's engine (`tegaki.js`) and Caveat stroke font (`caveat.js`), from tegaki (MIT); `scripts/build_tegaki.py --src <tegaki checkout>` rebuilds them. Every page that loads `text-fx.js` loads these after it; the chat widgets load tegaki from jsdelivr instead |
+| `preview/` | `preview.png` and `text-animations.mp4`: all 59, numbered, in motion |
 
 The catalogue follows the "Claude + Figma Motion: Text Animations" board curated by Shlomo Genchin (Unbore.com); the
 code and sample copy here are original.
